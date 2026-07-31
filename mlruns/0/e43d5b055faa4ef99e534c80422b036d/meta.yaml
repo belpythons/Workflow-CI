@@ -1,0 +1,14 @@
+artifact_uri: file:D:/KOD ING/membangun sistem machine learning/Workflow-CI/mlruns/0/e43d5b055faa4ef99e534c80422b036d/artifacts
+end_time: 1785347337717
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: e43d5b055faa4ef99e534c80422b036d
+run_name: Random_Forest_Iris_CI
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1785347310116
+status: 3
+tags: []
+user_id: bb

@@ -1,0 +1,9 @@
+artifact_location: file:D:/KOD ING/membangun sistem machine learning/Workflow-CI/mlruns/880781004607833510
+creation_time: 1785347218395
+effective_trace_archival_retention: null
+experiment_id: '880781004607833510'
+last_update_time: 1785347218395
+lifecycle_stage: active
+name: Iris_Classification_Belva
+trace_location: null
+workspace: default

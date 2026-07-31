@@ -1,0 +1,50 @@
+name: MLflow CI Workflow
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  mlflow-ci-job:
+    name: Set up job & Run MLflow Project
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Set up job
+        run: echo "Initializing CI Job runner environment..."
+
+      - name: 2. Run actions/checkout@v3
+        uses: actions/checkout@v3
+
+      - name: 3. Set up Python 3.12.7
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.12.7"
+
+      - name: 4. Check Env
+        run: |
+          echo "=== Python Environment Check ==="
+          python --version
+          pip --version
+          uname -a
+
+      - name: 5. Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install mlflow==2.19.0 scikit-learn pandas numpy
+
+      - name: 6. Run mlflow project
+        working-directory: ./Workflow-CI
+        env:
+          MLFLOW_ALLOW_FILE_STORE: "true"
+        run: |
+          mlflow run . --env-manager=local
+
+      - name: 7. Get latest MLflow run_id
+        working-directory: ./Workflow-CI
+        env:
+          MLFLOW_ALLOW_FILE_STORE: "true"
+        run: |
+          python -c "import mlflow, os; mlflow.set_tracking_uri('file:./mlruns'); runs = mlflow.search_runs(); print('Latest MLflow Run ID:', runs.iloc[0]['run_id'] if not runs.empty else 'No runs found')"

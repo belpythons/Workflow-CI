@@ -1,0 +1,10 @@
+artifact_location: file:D:/KOD ING/membangun sistem machine learning/Workflow-CI/mlruns/0/models/m-568950597f954efb9652e7a15ce5a722/artifacts
+creation_timestamp: 1785347324419
+experiment_id: '0'
+last_updated_timestamp: 1785347333984
+model_id: m-568950597f954efb9652e7a15ce5a722
+model_type: null
+name: model
+source_run_id: e43d5b055faa4ef99e534c80422b036d
+status: 2
+status_message: null
